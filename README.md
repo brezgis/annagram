@@ -1,3 +1,5 @@
+<div align="center">
+
 # annagram
 
 annagram is a tiny character-level language model of Anna. It is trained on her own writing and runs entirely in the
@@ -5,7 +7,9 @@ browser.
 
 **Talk to it at [gram.brezgis.com](https://gram.brezgis.com).**
 
-![A pixel portrait of Anna talks one letter at a time into a speech bubble, then continues the phrase "a frog walks into"](docs/demo.webp)
+<img src="docs/demo.webp" alt="A pixel portrait of Anna talks one letter at a time into a speech bubble, then continues the phrase &quot;a frog walks into&quot;" width="100%">
+
+</div>
 
 A pixel puppet of Anna talks one letter at a time. Faint letters are guesses, dark ones come from a longer stretch of her
 writing, and pink ones are things she types all the time.
