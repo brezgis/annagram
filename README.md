@@ -48,3 +48,7 @@ python3 -m http.server 8000
 | `engine.js` | Kneser–Ney sampling and the novelty guard, with no DOM, so it also runs in Node |
 | `models/char.json` | the trained model, as n-gram counts per context |
 | `assets/` | the pixel portrait, the logo, and the favicons |
+
+## Licence
+
+The code is [MIT licensed](LICENSE). The licence does not cover Anna's portrait or the model trained on her writing.
