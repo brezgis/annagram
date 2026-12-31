@@ -32,11 +32,15 @@ export class Model {
     Object.assign(this, data);
     this.V = this.vocab.length;
     this.ids = new Map(this.vocab.map((t, i) => [t, i]));
-    // Per context: { w: Int32Array, raw: Int32Array, cont: Int32Array, sums }
+    // Per context: { w: Int32Array, raw: Int32Array, cont: Int32Array, sums }, unpacked
+    // the first time it is asked for (one speech looks at a few hundred of 200,000).
     this.tables = data.tables.map((t) => {
       if (!t) return null;
       const m = new Map();
-      for (const [ctx, flat] of Object.entries(t)) {
+      const get = (ctx) => {
+        if (m.has(ctx)) return m.get(ctx);
+        const flat = Object.hasOwn(t, ctx) ? t[ctx] : undefined;
+        if (!flat) return undefined;
         const n = flat.length / 3;
         const e = { w: new Int32Array(n), raw: new Int32Array(n), cont: new Int32Array(n), rawSum: 0, contSum: 0 };
         for (let i = 0; i < n; i++) {
@@ -44,8 +48,9 @@ export class Model {
           e.rawSum += e.raw[i]; e.contSum += e.cont[i];
         }
         m.set(ctx, e);
-      }
-      return m;
+        return e;
+      };
+      return { get };
     });
     this.unigram = new Float64Array(this.V).fill(1);
     const u = this.tables[1].get("");

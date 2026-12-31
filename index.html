@@ -65,7 +65,16 @@
       <div class="about-grid">
         <div class="about-text">
       <h3>what it is</h3>
-      <p>annagram is a tiny character-level language model built on my text: an interpolated Kneser–Ney n-gram model trained on about 37,000 words of my messages to coding agents, my notes, and my blog posts. It runs entirely in your browser, and I’ll add more text as I write it.</p>
+      <p>annagram is a tiny character-level language model built on my text: an interpolated Kneser–Ney n-gram model trained on about 129,000 words of my messages to coding agents, my notes, and my blog posts. It runs entirely in your browser, and I’ll add more text as I write it.</p>
+      <h3>what it has read</h3>
+      <dl class="read" aria-label="Words of training text by source">
+        <dt>Claude Code</dt><dd style="--w:100%">102,700</dd>
+        <dt>blog posts</dt><dd style="--w:11.4%">11,700</dd>
+        <dt>Codex</dt><dd style="--w:8.5%">8,700</dd>
+        <dt>notes</dt><dd style="--w:5%">5,200</dd>
+        <dt>Antigravity</dt><dd style="--w:1%">1,000</dd>
+      </dl>
+      <p>Only my side of those conversations is in there, so none of this was written by an agent.</p>
       <h3>how it picks a letter</h3>
       <p>It writes one character at a time. <span id="how-pick">To pick the next one, it looks at the last 9 characters and counts what I’ve typed after exactly those 9. If I’ve rarely written that stretch, it backs off to the last 8, then 7, and so on, blending the counts so it never runs out of ideas.</span> Gray letters came from a short stretch, solid ones from a familiar one, and pink ones from a stretch I type all the time.</p>
       <p><b>[rand]</b>, the space bar, or poking me starts from nothing; type in <b>[given]</b> and it continues from your words.</p>

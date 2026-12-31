@@ -298,6 +298,12 @@ main { max-width: 64rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
 .bars.sig .bar-row.picked .bar { background: var(--pink); }
 .bars.sig .bar-row.picked .bar-char { color: var(--pink); }
 
+/* ---- what it has read: words per source, as pixel bars ---- */
+.read { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.3rem 1rem; margin: 0 0 0.75rem; }
+.read dt { color: var(--text); }
+.read dd { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-variant-numeric: tabular-nums; }
+.read dd::before { content: ""; flex: none; width: max(var(--u), calc(var(--w) * 0.8)); height: 0.7rem; min-width: var(--u); background: var(--pink); }
+
 /* ---- how it works: one readable column; the formula hides behind [show the math] ---- */
 .about { margin-top: 9rem; padding-top: 2.5rem; border-top: var(--u) solid color-mix(in srgb, var(--muted) 25%, transparent); font-size: 0.92rem; color: var(--muted); }
 .about-grid {

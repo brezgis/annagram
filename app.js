@@ -11,7 +11,7 @@ const PAUSE = { ".": 6, "!": 6, "?": 6, ",": 3, ";": 3, ":": 3, " ": 1.3 };
 // Shading spans the context lengths that actually occur (almost every letter has ≥ 4).
 const SHADE_FROM = 4;
 // Glitter = signature Anna: the full 10-letter sequence appears ≥ this many times in her text.
-const SIGNATURE = 8;
+const SIGNATURE = 14;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let model, run = 0, steps = [];

@@ -1,30 +1,46 @@
 # annagram
 
-A tiny character-level language model of me, trained on my own writing and running entirely in
-the browser. Live at <https://gram.brezgis.com>.
+annagram is a tiny character-level language model of Anna. It is trained on her own writing and runs entirely in the
+browser.
 
-A pixel version of me talks one letter at a time. Faint letters are guesses, dark ones come from a
-longer stretch of my writing, and pink ones are things I type all the time. Press space, click
-`[rand]`, or poke the portrait to make me talk; type in `[given]:` and I'll continue your words.
-The `[n]:` slider sets the n-gram size from 1 (letter soup) to 10 (the default).
+**Talk to it at [gram.brezgis.com](https://gram.brezgis.com).**
+
+![A pixel portrait of Anna talks one letter at a time into a speech bubble, then continues the phrase "a frog walks into"](docs/demo.webp)
+
+A pixel puppet of Anna talks one letter at a time. Faint letters are guesses, dark ones come from a longer stretch of her
+writing, and pink ones are things she types all the time.
+
+- Press space, click `[rand]`, or poke the portrait to make her talk.
+- Type in `[given]:` and she will continue your words.
+- Move the `[n]:` slider to set the n-gram size, from 1 (letter soup) to 10 (the default).
+- Hover over a letter to see why it was picked.
 
 ## How it works
 
-An interpolated Kneser–Ney n-gram model over characters (order 10, so it conditions on the last
-9 characters), trained on about 37,000 words of my messages to coding agents, my notes, and my
-blog posts. To pick each letter it counts what I've typed after the current 9-character context,
-backing off to shorter contexts and blending the counts so it never runs out of options.
+The model is an interpolated Kneser–Ney n-gram model over characters. At order 10 it conditions on the last 9 characters.
+It is trained on about 129,000 words of Anna's messages to coding agents (Claude Code, Codex and Antigravity), her notes,
+and her blog posts. To pick each letter it counts what she has typed after the current context, then backs off to shorter
+contexts and blends the counts, so it never runs out of options.
 
-The training text itself isn't published, only the model. Before training, names, links, and
-anything personal were scrubbed (the black bars are what got redacted), and long sequences I only
-wrote once were pruned. The page also refuses to quote me eight words in a row; it checks against
-hashes of my 8-word phrases in `models/novelty.json`, not the phrases themselves.
+The training text itself isn't published, only the model. Before training, names, links, and anything personal were
+scrubbed (the black bars are what got redacted), and long sequences she only wrote once were pruned. The page also refuses
+to quote her eight words in a row. It checks against hashes of her 8-word phrases in `models/novelty.json`, not the phrases
+themselves.
 
-## Files
+## Run it
 
-- `index.html`, `style.css`, `app.js`: the page, the puppet, and the shimmering title
-- `engine.js`: Kneser–Ney sampling, the novelty guard (no DOM; runs in Node too)
-- `models/char.json`: the trained model (n-gram counts per context)
-- `assets/`: the pixel portrait, logo, and favicons
+There is no build step, so any static server will do.
 
-No build step. Serve the folder with any static server, e.g. `python3 -m http.server`.
+```sh
+git clone https://github.com/brezgis/annagram.git
+cd annagram
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+| File | What it holds |
+|---|---|
+| `index.html`, `style.css`, `app.js` | the page, the puppet, and the shimmering title |
+| `engine.js` | Kneser–Ney sampling and the novelty guard, with no DOM, so it also runs in Node |
+| `models/char.json` | the trained model, as n-gram counts per context |
+| `assets/` | the pixel portrait, the logo, and the favicons |
